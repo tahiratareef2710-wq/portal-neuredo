@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neuredo Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--navy:#0f1f3d;--navy2:#1b3057;--coral:#ff6b57;--coral2:#e5503d;--cream:#fbf3e4;--card:#fffaf0;--ink:#0f1f3d;--mute:#5b6b88;--line:#eadfc9;--blue:#dbe5ff;--blueink:#2b4a9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#0b1630;--card:#14274b;--ink:#fbf3e4;--mute:#a9b6d1;--line:#26406d;--blue:#22407a;--blueink:#cfdcff}}
+:root[data-theme="dark"]{--cream:#0b1630;--card:#14274b;--ink:#fbf3e4;--mute:#a9b6d1;--line:#26406d;--blue:#22407a;--blueink:#cfdcff}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;background:var(--coral);color:#fff;text-decoration:none;transition:.15s;width:auto}
+.btn:hover{background:var(--coral2);transform:translateY(-1px)}
+.btn.navy{background:var(--navy2);color:#fff}.btn.navy:hover{background:var(--navy)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--coral)}
+.btn.full{width:100%}.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--blue);color:var(--blueink);letter-spacing:.3px}
+.chip.c{background:rgba(255,107,87,.18);color:var(--coral2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.muted{color:var(--mute)}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--cream);color:var(--ink);font:inherit}
+input:focus,textarea:focus{border-color:var(--coral);outline:none}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--coral)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.lg{width:40px;height:40px;border-radius:12px;background:var(--coral);display:grid;place-items:center;font-size:20px}
+/* gate */
+#gate{min-height:100%;display:grid;grid-template-columns:1fr 1fr}
+.hero{background:var(--navy);color:#fbf3e4;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:var(--coral);right:-130px;bottom:-130px;opacity:.9}
+.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.08}.hero h1 em{color:var(--coral);font-style:normal;text-decoration:underline wavy;text-underline-offset:6px}
+.stats{display:flex;gap:32px;border-top:1px solid var(--navy2);padding-top:18px}.stats b{display:block;font-size:20px}.stats span{font-size:12px;opacity:.7}
+.pick{padding:44px;max-width:620px;margin:auto;width:100%}
+.pick h2{font-size:32px}.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.role{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:.15s}
+.role:hover{border-color:var(--coral)}.role.on{border-color:var(--coral);background:rgba(255,107,87,.1)}
+.role .ic{font-size:26px}.role b{font-size:18px}.role small{color:var(--mute)}
+.cont{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+/* sign in */
+#sign{min-height:100%;display:none;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;gap:12px;flex-wrap:wrap}
+.duo{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;max-width:960px;width:100%;margin:auto;padding:20px}
+.left{background:linear-gradient(160deg,rgba(255,107,87,.18),var(--card));border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.left h2{font-size:28px;line-height:1.15}.left .k{color:var(--coral2);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.form{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(15,31,61,.12)}
+.form h1{font-size:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:4px;min-width:44px;min-height:44px}
+.note{background:var(--blue);color:var(--blueink);border-radius:12px;padding:12px 14px;font-size:13px;margin:14px 0}
+.or{text-align:center;color:var(--mute);font-size:12px;font-weight:800;margin:14px 0 0}
+.scope{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;font-size:12px}
+/* app */
+#app{display:none;height:100%;grid-template-columns:232px 1fr}
+aside{background:var(--navy);color:#fbf3e4;padding:18px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+aside .logo{padding:4px 8px 6px;font-size:18px}aside .logo small{display:block;font-size:10px;opacity:.6;letter-spacing:1px}
+aside .lg{width:34px;height:34px;font-size:16px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;border-radius:12px;color:#d8e0f0;font-weight:700;text-align:left;font-size:14px;transition:.15s}
+.nav:hover{background:var(--navy2);color:#fff}.nav.on{background:var(--coral);color:#fff}
+.bd{margin-left:auto;background:var(--coral);color:#fff;border-radius:99px;font-size:11px;padding:1px 8px}.bd.w{background:var(--navy2)}
+.nav.on .bd{background:#fff;color:var(--coral2)}.sp{flex:1;min-height:10px}
+main{display:flex;flex-direction:column;min-width:0;height:100%}
+header{display:flex;align-items:center;gap:12px;padding:10px 26px;border-bottom:1px solid var(--line);background:var(--card)}
+header .crumb{flex:1;font-size:14px;color:var(--mute)}header .crumb b{color:var(--ink)}
+.pill{background:var(--coral);color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:800;text-transform:capitalize}
+.av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;border:3px solid var(--coral);flex:none}
+.bell{position:relative;width:48px;height:48px;border-radius:12px;font-size:20px}.bell:hover{background:var(--line)}
+.bell i{position:absolute;top:6px;right:6px;background:var(--coral);color:#fff;font-style:normal;font-size:11px;border-radius:99px;min-width:18px;padding:0 5px}
+#view{flex:1;overflow:auto;padding:24px 26px 40px}
+.hdr{margin-bottom:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.hdr h1{font-size:28px}.who{display:flex;gap:14px;align-items:center}
+.stat{flex:1;min-width:130px;text-align:center}.stat b{display:block;font-size:26px;color:var(--coral2)}.stat span{font-size:13px;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.act{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border-radius:16px;text-align:left;text-decoration:none;font-weight:800;background:var(--card);border:1px solid var(--line);transition:.15s}
+.act:hover{transform:translateY(-2px)}.act small{display:block;font-weight:400;opacity:.85;font-size:12px}.act .ar{margin-left:auto;font-size:20px}
+.act.c{background:var(--coral);color:#fff;border:0}.act.n{background:var(--navy);color:#fff;border:0}
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cal-h h2{font-size:19px}
+.cal-h button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);font-size:18px}.cal-h button:hover{border-color:var(--coral)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;font-size:11px;font-weight:800;color:var(--mute)}
+.day{aspect-ratio:1;min-height:40px;border-radius:12px;font-weight:700;position:relative;border:2px solid transparent}.day:hover{border-color:var(--coral)}
+.day.today{background:var(--navy);color:#fff}.day.sel{background:var(--coral);color:#fff}
+.day.has:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--coral)}
+.day.sel.has:after,.day.today.has:after{background:#fff}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:12px}
+.side2{margin-top:18px}.side2 h3{font-size:16px;margin-bottom:10px}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--cream);margin-bottom:8px;font-size:14px}
+.ses{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--coral);margin-bottom:14px}
+.ses h3{font-size:18px;margin:8px 0 2px}.ses p{font-size:14px;color:var(--mute)}
+.ses .row{display:flex;gap:6px;flex-wrap:wrap}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}.dh h2{font-size:22px}
+.empty{text-align:center;padding:26px;color:var(--mute)}
+.list .r{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.list .r:last-child{border:0}.list .r>div:nth-child(2){flex:1}.list small{display:block;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none}.dot.rd{background:var(--line)}
+.soon{display:grid;place-items:center;text-align:center;min-height:300px}.compose{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.compose input{flex:1}
+.rules li{margin:0 0 10px 20px}.rules h3{margin:16px 0 6px;color:var(--coral2)}
+@media(max-width:900px){
+#gate,.duo,.cols{grid-template-columns:1fr}.hero,.pick{padding:26px}.acts{grid-template-columns:1fr}
+#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+aside{flex-direction:row;padding:8px;overflow-x:auto}aside .logo,.sp{display:none}.nav{width:auto;white-space:nowrap;flex:none}
+header{padding:8px 14px}#view{padding:16px}.crumb{display:none}header .pill{margin-left:auto}}
+</style></head><body>
+
+<section id="gate">
+  <div class="hero">
+    <div class="logo"><span class="lg">🎓</span><div>Neuredo<small class="muted" style="display:block;font-size:11px;font-weight:600">Unified Academic Portal</small></div></div>
+    <div><span class="chip c">⚡ One Community Channel</span>
+      <h1 style="margin:16px 0 12px">One place where <em>students</em> and <em>teachers</em> meet.</h1>
+      <p style="opacity:.85;max-width:430px">A seamless bridge uniting timetables, 1-on-1 consultations, course communications, and administrative tracking in one secure academic network.</p></div>
+    <div class="stats"><div><b>4 Roles</b><span>Tailored Experience</span></div><div><b>100%</b><span>Sync Accuracy</span></div><div><b>256-bit</b><span>Campus Security</span></div></div>
+  </div>
+  <div class="pick"><span class="chip">1 · ROLE SELECTION</span><h2 style="margin-top:12px">Welcome back</h2><p class="muted">Choose how you’d like to sign in.</p>
+    <div class="roles" id="roles"></div>
+    <div class="card cont"><div><b id="selLbl"></b><div class="muted" style="font-size:13px">Sign in with your campus SSO or registered credentials.</div></div><button class="btn" id="go">Continue to Sign In →</button></div>
+  </div>
+</section>
+
+<section id="sign"></section>
+
+<section id="app">
+  <aside id="nav"></aside>
+  <main><header><div class="crumb">Dashboard › <b id="crumb"></b></div><span class="pill" id="pill"></span><button class="bell" id="bell" aria-label="Notifications">🔔<i id="bc"></i></button><button class="av" id="av" aria-label="My profile"></button></header><div id="view"></div></main>
+</section>
+
+<script>
+const MEET="https://meet.google.com/new",$=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1);
+const R={student:["🎓","Default","Access timetables, coursework submissions, and direct instructor booking."],teacher:["🖥️","Faculty","Manage lecture rosters, organize office hours, and broadcast announcements."],admin:["🛡️","Governance","Institute governance, campus security, user directories, and audit controls."],parent:["👨‍👩‍👧","Guardian","Track academic progress, monitor attendance logs, and message staff."]};
+const L={
+student:{t:"Student Sign In",b:"Active",d:"Access lecture schedules, submit coursework, and connect directly with faculty.",e:"Institutional Email",p:"student.name@university.edu",w:"Campus Security Password",k:"Undergraduate & Graduate",h:"Your academic workspace, uninterrupted.",s:"Review synced lectures, submit coursework, and coordinate directly with faculty in real time.",pre:`<button type="button" class="btn ghost full" style="margin-top:16px">🪪 Sign in with Campus ID (SSO / SmartCard)</button><div class="or">OR UNIVERSITY CREDENTIALS</div>`,post:`<div class="scope"><span class="muted">Switch institutional scope:</span><span class="chip">Faculty & Educator</span><span class="chip">Dean / Admin</span><span class="chip">Parent & Guardian</span></div>`},
+teacher:{t:"Teacher Sign In",b:"Faculty Authentication",d:"Manage course rosters, schedule lecture hours, publish grades, and host student office hours.",e:"Faculty Academic Email",p:"faculty.member@university.edu",w:"Workstation Password",k:"Faculty Workspace",h:"Pedagogical clarity & control.",s:"Access gradebooks, synchronized lecture archives, and multi-section advisory pipelines.",pre:"",post:`<button type="button" class="btn navy full" style="margin-top:10px">🏫 Sign in with Faculty SSO</button>`},
+admin:{t:"Admin Sign In",b:"Credential Verification",d:"Institute administration, user directory governance, security policies, and campus controls. All operations are audited.",e:"Administrative ID / Institutional Email",p:"admin.id@governance.university.edu",w:"Security Password",k:"System scope · Governance & Policy",h:"Restricted administrative gateway.",s:"Tier-1 authorization. Hardware key support, auto-expiring tokens and automated audit streaming.",pre:`<div class="note"><b>MFA enforced for administrative sessions.</b><br>Session elevation requires an approved hardware key or authenticator prompt.</div>`,post:""},
+parent:{t:"Parent Sign In",b:"Guardian Role",d:"Monitor student academic progress, attendance records, school announcements, and advisor communications.",e:"Registered Parent Email or Phone",p:"guardian.email@domain.com",w:"Security Password",k:"Neuredo Family Sphere",h:"Real-time insight into your student’s journey.",s:"Stay connected with live academic updates, direct faculty dialog, and immediate campus welfare notifications.",pre:"",post:`<div class="note"><b>First time logging in with a Student ID link?</b><br>Activate guardian pairing instantly. <a href="#" style="color:var(--coral2);font-weight:800">Enter Portal via Invitation Code ↗</a></div>`}};
+const SES={
+student:[["09:00 – 10:15","CS-402","Advanced Neural Networks & Cognition","Instructor: Dr. Sarah Lin","Room 304"],["10:30 – 12:00","PSY-210","Cognitive Ergonomics & Design","Instructor: Prof. Marcus Vance","Design Hall A"],["14:00 – 15:30","HCI-315","Human-Computer Interaction","Instructor: Dr. Elena Rostova","Studio B"]],
+teacher:[["10:30 – 12:00","CS-402","Neural Networks & Cognition","Cohort: UG Junior Section B · 42 students","Hall B-402"],["13:30 – 14:45","CS-201","Data Structures in Cognition","Cohort: Grad Lab Cohort A · 18 students","Computational Lab 2"],["15:30 – 16:30","Office Hours","Faculty Office Hours","Senior thesis advising · Student: Maya Lin","Office 318"]]};
+SES.parent=SES.student;SES.admin=SES.teacher;
+const BTN={student:"Open Meet",teacher:"Start / Open Meet",parent:"Join Parent Session",admin:"Open Meet"};
+const SUB={teacher:"Add lecture, seminar or lab",student:"Book lab or office hours",parent:"Book faculty office hours",admin:"Create a campus-wide class"};
+const UNR={student:2,teacher:4,parent:2,admin:5};
+let notes=[["New class added: Physics, tomorrow 11:30","2 min ago",0],["Timetable updated for next week","1 hr ago",0],["Reminder: Mathematics at 10:00 today","3 hrs ago",0],["Welcome to Neuredo! Complete your profile.","Yesterday",1]];
+const T=new Date(),S={role:"student",page:"timetable",y:T.getFullYear(),m:T.getMonth(),sel:new Date(T.getFullYear(),T.getMonth(),T.getDate()),child:"Maya"};
+const wk=d=>d.getDay()>0&&d.getDay()<6,same=(a,b)=>a.toDateString()===b.toDateString();
+
+/* gate */
+function gate(){$("sign").style.display="none";$("app").style.display="none";$("gate").style.display="grid";
+  $("roles").innerHTML=Object.keys(R).map(k=>`<button class="role ${k===S.role?"on":""}" data-r="${k}"><span class="ic">${R[k][0]}</span><b>${cap(k)}</b><span class="chip">${R[k][1]}</span><small>${R[k][2]}</small></button>`).join("");
+  $("selLbl").textContent="Selected: "+cap(S.role)+" Portal";
+  document.querySelectorAll(".role").forEach(b=>b.onclick=()=>{S.role=b.dataset.r;gate()});$("go").onclick=signin}
+function signin(){const c=L[S.role];$("gate").style.display="none";$("sign").style.display="flex";
+  $("sign").innerHTML=`<div class="bar"><div class="logo"><span class="lg">🎓</span>Neuredo <span class="chip">UNIFIED ACADEMIC PORTAL</span></div><a href="#" id="bk">← Back to role selection</a></div>
+  <div class="duo"><div class="left"><span class="k">${c.k}</span><h2>${c.h}</h2><p class="muted">${c.s}</p></div>
+  <form class="form" id="f"><h1>${R[S.role][0]} ${c.t} <span class="chip c">${c.b}</span></h1><p class="muted" style="margin-top:8px">${c.d}</p>${c.pre}
+  <label for="em">${c.e}</label><input id="em" type="email" required placeholder="${c.p}" autocomplete="username">
+  <label for="pw">${c.w}</label><div class="pw"><input id="pw" type="password" required placeholder="••••••••••••" autocomplete="current-password"><button type="button" id="eye" aria-label="Show password">👁</button></div>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox"> Remember this device for 30 days</label>
+  <button class="btn full" style="margin-top:16px">Sign in to ${cap(S.role)} Portal →</button>
+  <div style="text-align:center;margin-top:12px"><a href="#" id="bk2" class="muted">← Back to Role Selection</a></div>${c.post}<p id="err" class="note" style="margin-top:16px;display:none;background:#ffe3df;color:#b3261e" role="alert"></p></form></div>`;
+  $("bk").onclick=$("bk2").onclick=e=>{e.preventDefault();gate()};$("eye").onclick=()=>{const p=$("pw");p.type=p.type==="password"?"text":"password"};
+  $("f").onsubmit=async e=>{e.preventDefault();const er=$("err");er.style.display="none";try{const d=await api("/api/login",{method:"POST",body:{email:$("em").value,password:$("pw").value,role:S.role}});S.token=d.token;localStorage.setItem("t",d.token);await enter(d.user)}catch(x){er.textContent=x.message;er.style.display="block"}}}
+
+/* nav */
+const NAV=()=>[["timetable","📅","Timetable"],["messages","💬","Messages","New"],["schedule","➕","Schedule Class"],["admin","📨","Message Admins"],["people","👥",S.role==="student"||S.role==="parent"?"My Teachers":S.role==="teacher"?"My Students":"All Users"],["notifications","🔔","Notifications",notes.filter(n=>!n[2]).length||""],0,["profile","👤","My Profile"],["support","🛟","Contact Support"],["rules","📜","Rules & Regulations"]];
+function go(p){if(p==="schedule"){window.open(MEET,"_blank","noopener");return}
+  S.page=p;const items=NAV(),u=notes.filter(n=>!n[2]).length;
+  $("nav").innerHTML=`<div class="logo"><span class="lg">🎓</span><div>Neuredo<small>EDU PORTAL</small></div></div>`+items.map(n=>n?`<button class="nav ${n[0]===p?"on":""}" data-p="${n[0]}"><span>${n[1]}</span>${n[2]}${n[3]?`<span class="bd ${n[3]==="New"?"w":""}">${n[3]}</span>`:""}</button>`:`<div class="sp"></div>`).join("")+`<button class="nav" id="out"><span>🚪</span>Log out</button>`;
+  document.querySelectorAll(".nav[data-p]").forEach(b=>b.onclick=()=>go(b.dataset.p));$("out").onclick=()=>{localStorage.removeItem("t");S.token=null;S.kids=[];gate()};
+  $("bc").textContent=u;$("bc").style.display=u?"":"none";
+  $("crumb").textContent=p==="timetable"?"Academic Hub":items.find(n=>n&&n[0]===p)[2];
+  $("view").innerHTML=V[p]();
+  if(p==="timetable"){$("pv").onclick=()=>{S.m--;if(S.m<0){S.m=11;S.y--}go(p)};$("nx").onclick=()=>{S.m++;if(S.m>11){S.m=0;S.y++}go(p)};
+    document.querySelectorAll(".day[data-d]").forEach(b=>b.onclick=()=>{S.sel=new Date(S.y,S.m,+b.dataset.d);go(p)});
+    document.querySelectorAll(".kid").forEach(b=>b.onclick=async()=>{S.child=b.dataset.k;S.kidId=S.kids.find(k=>k.name.startsWith(S.child)).id;await loadData();go(p)})}
+  const f=$("sf");if(f)f.onsubmit=async e=>{e.preventDefault();const v=[...f.querySelectorAll("input,textarea")].map(x=>x.value);try{await api(p==="admin"?"/api/admin-messages":"/api/support",{method:"POST",body:{subject:p==="admin"?v[0]:"Support request",body:p==="admin"?v[1]:v[0]}});f.innerHTML=`<p class="empty">✅ Sent! We’ll get back to you shortly.</p>`}catch(x){alert(x.message)}};
+  if($("mark"))$("mark").onclick=async()=>{await api("/api/notifications/read",{method:"POST"});notes.forEach(n=>n[2]=1);go("notifications")}}
+
+/* views */
+function header(n){const r=S.role;
+  if(r==="student")return`<div class="hdr"><div><h1>Good morning, ${esc(S.user.name.split(" ")[0])}.</h1><p class="muted">You have <b>${n} live lectures</b> scheduled today across your enrolled tracks.</p></div><span class="chip">● Campus Sync: Real-time</span></div>`;
+  if(r==="teacher")return`<div class="card hdr who"><div class="who"><div class="av" style="width:64px;height:64px;font-size:22px">${esc(S.user.name.replace(/^(Dr\.|Prof\.) /,"").split(" ").map(x=>x[0]).join("").slice(0,2))}</div><div><span class="chip c">Fall Term</span><h1 style="font-size:24px">${esc(S.user.name)}</h1><span class="muted">Faculty</span></div></div><div style="text-align:right"><small class="muted">WEEKLY WORKLOAD</small><h2>${S.hours} Teaching Hours</h2></div></div>`;
+  if(r==="parent")return`<div class="card hdr who"><div class="who"><div class="av" style="width:64px;height:64px;font-size:24px">${S.child[0]}</div><div><span class="chip c">Academic Record · Active</span><h1 style="font-size:24px">${esc((S.kids.find(k=>k.name.startsWith(S.child))||{name:S.child}).name)}</h1><span class="muted">${esc((S.kids.find(k=>k.name.startsWith(S.child))||{}).grade||"")}</span></div></div><div style="display:flex;gap:8px">${S.kids.map(k=>k.name.split(" ")[0]).map(k=>`<button class="btn kid ${k===S.child?"":"ghost"}" data-k="${k}" style="min-height:44px">${k}</button>`).join("")}</div></div>`;
+  return`<div class="hdr"><h1>Campus Overview</h1></div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px">${(S.stats||[]).map(s=>`<div class="card stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>`}
+function side(){const r=S.role;
+  if(r==="teacher")return`<div class="card side2"><h3>Teaching Cohorts</h3><div class="mini"><span><b>Junior Section B</b><br><small class="muted">CS-402 · 42 enrolled</small></span><b style="color:#2f9e6f">98% attended</b></div><div class="mini"><span><b>Grad Lab Cohort A</b><br><small class="muted">CS-201 · 18 enrolled</small></span><b style="color:#2f9e6f">100% attended</b></div></div>`;
+  if(r==="student")return`<div class="card side2"><h3>✔ Attendance Track <span class="chip">96.4% overall</span></h3><div class="mini"><b>24/25</b><span class="muted">Only 1 absence logged. Eligible for Honors Dean’s List.</span></div></div>`;
+  if(r==="parent")return`<div class="card side2"><h3>${S.child}’s Attendance</h3><div class="mini"><b>142/143 sessions</b><span class="chip">99.4% verified</span></div><div class="note">👁 <b>Parent Observation Access.</b> Click “Join Parent Session” to observe a class without interrupting.</div></div>`;
+  return`<div class="card side2"><h3>Support Queue</h3>${(S.tickets||[]).map(t=>esc(t.subject)).map(x=>`<div class="mini">${x}<span class="chip c">Open</span></div>`).join("")}</div>`}
+V={
+timetable(){const r=S.role,first=new Date(S.y,S.m,1),n=new Date(S.y,S.m+1,0).getDate();
+  let cells=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<div class="dow">${d}</div>`).join("")+"<div></div>".repeat((first.getDay()+6)%7);
+  for(let d=1;d<=n;d++){const dt=new Date(S.y,S.m,d),c=["day"];if((S.byDay[dt.getDay()]||[]).length)c.push("has");if(same(dt,T))c.push("today");if(same(dt,S.sel))c.push("sel");cells+=`<button class="${c.join(" ")}" data-d="${d}" aria-label="${dt.toDateString()}">${d}</button>`}
+  const list=S.byDay[S.sel.getDay()]||[],lbl=r==="parent"?S.child+"’s Daily Timetable":S.sel.toLocaleDateString("en",{weekday:"long",day:"numeric",month:"short"});
+  return header(list.length)+`<div class="acts"><a class="act c" href="${MEET}" target="_blank" rel="noopener">📆<span>Schedule ${r==="parent"?"Consultation":"Class"}<small>${SUB[r]}</small></span><span class="ar">→</span></a>
+  <button class="act n" onclick="go('messages')">💬<span>Messages <span class="bd">${UNR[r]} new</span><small>Chat with ${r==="teacher"?"students & faculty":"instructors & tutors"}</small></span><span class="ar">→</span></button>
+  <button class="act" onclick="go('admin')">🎧<span>Message Admins<small>Registrar & student affairs</small></span><span class="ar">→</span></button></div>
+  <div class="cols"><div><div class="card"><small class="muted">ACADEMIC SCHEDULE</small><div class="cal-h"><h2>${first.toLocaleString("en",{month:"long"})} ${S.y}</h2><div><button id="pv" aria-label="Previous month">‹</button> <button id="nx" aria-label="Next month">›</button></div></div><div class="cal">${cells}</div><div class="legend"><span>■ Today</span><span style="color:var(--coral)">■ Selected</span><span>● Classes</span></div></div>${side()}</div>
+  <div><div class="dh"><h2>${lbl}</h2><span class="chip">${list.length} sessions</span></div>
+  ${list.length?list.map(s=>`<div class="ses"><div><div class="row"><span class="chip">${s[0]}</span><span class="chip c">${s[1]}</span></div><h3>${s[2]}</h3><p>${s[3]} · ${s[4]}</p></div><a class="btn" href="${MEET}" target="_blank" rel="noopener">🎥 ${BTN[r]}</a></div>`).join(""):`<div class="card empty"><div style="font-size:40px">🎉</div><b>No classes scheduled</b><p>Campus sports & independent study day. Enjoy the weekend!</p></div>`}
+  ${r==="teacher"?`<div class="card cont" style="margin-top:14px"><div><b>Need to reschedule Thursday’s seminar?</b><div class="muted" style="font-size:13px">Cohort notifications are automated upon booking.</div></div><a class="btn ghost" href="${MEET}" target="_blank" rel="noopener">Reschedule Slot</a></div>`:""}
+  ${r==="student"?`<div class="card cont" style="margin-top:14px"><div><b>📘 Preparation Readings</b><div class="muted" style="font-size:13px">Chapter 4: Attention Mechanisms (PDF, 2.4 MB)</div></div><button class="btn ghost">⬇ Download</button></div>`:""}</div></div>`},
+messages(){return`<div class="card"><div class="soon"><div><div style="font-size:48px">💬</div><h2>Messaging is coming soon</h2><p class="muted" style="max-width:380px;margin:8px auto">You’ll soon chat with ${S.role==="teacher"?"your students":"your teachers"}, share links and send attachments right here.</p></div></div><div class="compose"><button class="btn ghost" disabled aria-label="Attach file">📎</button><button class="btn ghost" disabled aria-label="Add link">🔗</button><input disabled placeholder="Type a message… (coming soon)"><button class="btn" disabled>Send ➤</button></div></div>`},
+admin(){return`<div class="card" style="max-width:640px"><h2>Message the admin team</h2><form id="sf"><label for="s">Subject</label><input id="s" required placeholder="e.g. Timetable change request"><label for="m">Message</label><textarea id="m" rows="5" required></textarea><button class="btn" style="margin-top:18px">Send to admins ➤</button></form></div>`},
+people(){const t=S.role==="student"||S.role==="parent",d=t?[["Dr. Sarah Lin","Cognitive Science"],["Prof. Marcus Vance","Human Factors"],["Dr. Elena Rostova","Interactive Computing"]]:[["Maya Turner","Grade 10 · Section A"],["Leo Turner","Grade 7 · Section C"],["Sara Malik","Grade 9-B"],["Zain Raza","Grade 10-A"]];
+  return`<div class="card list">${d.map(p=>`<div class="r"><div class="av">${p[0].replace(/^(Dr\.|Prof\.) /,"")[0]}</div><div><b>${p[0]}</b><small>${p[1]}</small></div><button class="btn ghost" onclick="go('messages')">Message</button></div>`).join("")}</div>`},
+notifications(){return`<div class="card list" style="max-width:720px"><div style="text-align:right"><button class="btn ghost" id="mark">Mark all as read</button></div>${notes.map(n=>`<div class="r"><span class="dot ${n[2]?"rd":""}"></span><div><b>${n[0]}</b><small>${n[1]}</small></div></div>`).join("")}</div>`},
+profile(){const n={student:"Maya Turner",teacher:"Dr. Sarah Lin",admin:"Registrar Office",parent:"Parent of Maya & Leo"}[S.role];return`<div class="card" style="max-width:560px;text-align:center"><div class="av" style="width:90px;height:90px;font-size:34px;margin:0 auto 12px">${n[0]}</div><h2>${n}</h2><span class="pill">${S.role}</span><div class="list" style="text-align:left;margin-top:16px"><div class="r"><div><small>Institution</small><b>Neuredo Academy</b></div></div><div class="r"><div><small>Member since</small><b>September 2024</b></div></div></div><div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn">Edit profile</button><button class="btn ghost">Change password</button></div></div>`},
+support(){return`<div class="card" style="max-width:640px"><h2>How can we help?</h2><form id="sf"><label for="q">Describe your issue</label><textarea id="q" rows="5" required></textarea><button class="btn" style="margin-top:18px">Send request</button></form></div>`},
+rules(){return`<div class="card rules" style="max-width:720px"><h2>Basic rules & regulations</h2><h3>For everyone</h3><ul><li>Be respectful and kind in every interaction.</li><li>Keep your login details private.</li><li>Do not share inappropriate or copyrighted content.</li></ul><h3>Classes</h3><ul><li>Join on time with camera and microphone ready.</li><li>Cancel or reschedule at least 24 hours ahead.</li><li>Recording a class requires teacher consent.</li></ul><h3>Messaging</h3><ul><li>Use messages for learning-related topics only.</li><li>Report concerns to the admin team right away.</li></ul></div>`}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+Object.assign(S,{kids:[],byDay:{},hours:0,token:null});
+const api=async(u,o={})=>{const r=await fetch(u,{method:o.method||"GET",headers:{"Content-Type":"application/json",...(S.token?{Authorization:"Bearer "+S.token}:{})},body:o.body?JSON.stringify(o.body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Something went wrong");return d};
+const mins=t=>{const[h,m]=t.split(":");return +h*60+ +m};
+async function loadData(){
+  if(S.role==="parent"&&!S.kids.length){S.kids=await api("/api/children");if(S.kids[0]){S.kidId=S.kids[0].id;S.child=S.kids[0].name.split(" ")[0]}}
+  const q=S.role==="parent"&&S.kidId?"?child="+S.kidId:"";
+  const[c,n,p]=await Promise.all([api("/api/classes"+q),api("/api/notifications"),api("/api/people")]);
+  S.byDay={};S.hours=0;
+  c.forEach(x=>{(S.byDay[x.weekday]=S.byDay[x.weekday]||[]).push([x.start+" – "+x.end,esc(x.code),esc(x.title),esc(x.sub),esc(x.room)]);S.hours+=(mins(x.end)-mins(x.start))/60});
+  S.hours=Math.round(S.hours*10)/10;
+  notes=n.map(x=>[esc(x.text),new Date(x.created_at.replace(" ","T")+"Z").toLocaleString(),x.is_read]);S.people=p;
+  if(S.role==="admin"){[S.stats,S.tickets]=await Promise.all([api("/api/stats"),api("/api/support")])}
+}
+async function enter(u){S.user=u;S.role=u.role;$("gate").style.display="none";$("sign").style.display="none";$("app").style.display="grid";$("pill").textContent=u.role;$("av").textContent=u.name.replace(/^(Dr\.|Prof\.) /,"")[0];$("av").onclick=()=>go("profile");$("bell").onclick=()=>go("notifications");await loadData();go("timetable")}
+V.people=()=>`<div class="card list">${S.people.map(p=>`<div class="r"><div class="av">${esc(p.name.replace(/^(Dr\.|Prof\.) /,"")[0])}</div><div><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></div><button class="btn ghost" onclick="go('messages')">Message</button></div>`).join("")||'<p class="empty">Nobody here yet.</p>'}</div>`;
+V.profile=()=>`<div class="card" style="max-width:560px;text-align:center"><div class="av" style="width:90px;height:90px;font-size:34px;margin:0 auto 12px">${esc(S.user.name.replace(/^(Dr\.|Prof\.) /,"")[0])}</div><h2>${esc(S.user.name)}</h2><span class="pill">${S.role}</span><div class="list" style="text-align:left;margin-top:16px"><div class="r"><div><small>Email</small><b>${esc(S.user.email)}</b></div></div>${S.user.grade?`<div class="r"><div><small>Grade</small><b>${esc(S.user.grade)}</b></div></div>`:""}<div class="r"><div><small>Member since</small><b>${new Date(S.user.created_at.replace(" ","T")+"Z").toLocaleDateString("en",{month:"long",year:"numeric"})}</b></div></div></div></div>`;
+async function boot(){gate();const t=localStorage.getItem("t");if(t){S.token=t;try{await enter(await api("/api/me"))}catch{localStorage.removeItem("t");S.token=null;gate()}}}
+boot();
+</script></body></html>

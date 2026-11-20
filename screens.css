@@ -1,0 +1,24 @@
+/* screens.css – NEW file. Styles for the added screens (uses the same colour tokens as index.html). */
+.mdl{position:fixed;inset:0;background:rgba(15,31,61,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.mbox{position:relative;background:var(--card);color:var(--ink);border-radius:20px;padding:28px;width:100%;max-width:460px;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--cream)}
+.cols2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats4{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:flex;background:var(--cream);border-radius:12px;padding:4px;gap:4px;min-height:48px}
+.seg button{flex:1;border-radius:9px;font-weight:700;font-size:13px;min-height:40px}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(15,31,61,.2);color:var(--coral2)}
+.fileb{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin:0;font-weight:400}
+.fileb>span:nth-child(1){flex:1}.fileb em{color:var(--coral2);font-style:normal;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tab{min-height:44px;padding:0 14px;border-radius:99px;background:var(--cream);font-weight:700;font-size:13px;border:2px solid transparent}
+.tab.on{background:var(--navy);color:#fff}.tab:hover{border-color:var(--coral)}
+.tog{margin:0 0 0 auto;font-weight:600;display:flex;gap:8px;align-items:center}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.conv{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:8px;border-radius:12px;text-align:left}.conv:hover{background:var(--cream)}.conv small{display:block}
+.chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;font-size:12px;font-weight:700}
+.banner{height:140px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--coral))}
+.pcard{text-align:center;margin-top:-50px;position:relative;border-radius:0 0 20px 20px}
+.pcard .big{width:96px;height:96px;font-size:36px;margin:-70px auto 10px;border-width:5px}
+.demo{display:flex;height:16px;border-radius:99px;overflow:hidden;margin-top:10px}
+@media(max-width:900px){.cols2,.two{grid-template-columns:1fr}}
