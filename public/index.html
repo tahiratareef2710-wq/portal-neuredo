@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Neuredo Portal</title>
+<title>Neuredo – Tutors and students, together</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-:root{--navy:#0f1f3d;--navy2:#1b3057;--coral:#ff6b57;--coral2:#e5503d;--cream:#fbf3e4;--card:#fffaf0;--ink:#0f1f3d;--mute:#5b6b88;--line:#eadfc9;--blue:#dbe5ff;--blueink:#2b4a9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--navy:#0f1f3d;--navy2:#1b3057;--coral:#9a5f50;--coral2:#e5503d;--cream:#fbf3e4;--card:#fffaf0;--ink:#0f1f3d;--mute:#5b6b88;--line:#eadfc9;--blue:#dbe5ff;--blueink:#2b4a9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#0b1630;--card:#14274b;--ink:#fbf3e4;--mute:#a9b6d1;--line:#26406d;--blue:#22407a;--blueink:#cfdcff}}
 :root[data-theme="dark"]{--cream:#0b1630;--card:#14274b;--ink:#fbf3e4;--mute:#a9b6d1;--line:#26406d;--blue:#22407a;--blueink:#cfdcff}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
@@ -99,21 +99,9 @@ header .crumb{flex:1;font-size:14px;color:var(--mute)}header .crumb b{color:var(
 #app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
 aside{flex-direction:row;padding:8px;overflow-x:auto}aside .logo,.sp{display:none}.nav{width:auto;white-space:nowrap;flex:none}
 header{padding:8px 14px}#view{padding:16px}.crumb{display:none}header .pill{margin-left:auto}}
-</style></head><body>
+</style><link rel="stylesheet" href="/app2.css"></head><body>
 
-<section id="gate">
-  <div class="hero">
-    <div class="logo"><span class="lg">🎓</span><div>Neuredo<small class="muted" style="display:block;font-size:11px;font-weight:600">Unified Academic Portal</small></div></div>
-    <div><span class="chip c">⚡ One Community Channel</span>
-      <h1 style="margin:16px 0 12px">One place where <em>students</em> and <em>teachers</em> meet.</h1>
-      <p style="opacity:.85;max-width:430px">A seamless bridge uniting timetables, 1-on-1 consultations, course communications, and administrative tracking in one secure academic network.</p></div>
-    <div class="stats"><div><b>4 Roles</b><span>Tailored Experience</span></div><div><b>100%</b><span>Sync Accuracy</span></div><div><b>256-bit</b><span>Campus Security</span></div></div>
-  </div>
-  <div class="pick"><span class="chip">1 · ROLE SELECTION</span><h2 style="margin-top:12px">Welcome back</h2><p class="muted">Choose how you’d like to sign in.</p>
-    <div class="roles" id="roles"></div>
-    <div class="card cont"><div><b id="selLbl"></b><div class="muted" style="font-size:13px">Sign in with your campus SSO or registered credentials.</div></div><button class="btn" id="go">Continue to Sign In →</button></div>
-  </div>
-</section>
+<section id="gate"></section>
 
 <section id="sign"></section>
 
@@ -147,10 +135,10 @@ function gate(){$("sign").style.display="none";$("app").style.display="none";$("
   $("selLbl").textContent="Selected: "+cap(S.role)+" Portal";
   document.querySelectorAll(".role").forEach(b=>b.onclick=()=>{S.role=b.dataset.r;gate()});$("go").onclick=signin}
 function signin(){const c=L[S.role];$("gate").style.display="none";$("sign").style.display="flex";
-  $("sign").innerHTML=`<div class="bar"><div class="logo"><span class="lg">🎓</span>Neuredo <span class="chip">UNIFIED ACADEMIC PORTAL</span></div><a href="#" id="bk">← Back to role selection</a></div>
+  $("sign").innerHTML=`<div class="bar"><div class="logo"><span class="lg"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9a5f50"/><path d="M9 23V9l14 14V9" fill="none" stroke="#0f1f3d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Neuredo <span class="chip">UNIFIED ACADEMIC PORTAL</span></div><a href="#" id="bk">← Back to role selection</a></div>
   <div class="duo"><div class="left"><span class="k">${c.k}</span><h2>${c.h}</h2><p class="muted">${c.s}</p></div>
   <form class="form" id="f"><h1>${R[S.role][0]} ${c.t} <span class="chip c">${c.b}</span></h1><p class="muted" style="margin-top:8px">${c.d}</p>${c.pre}
-  <label for="em">${c.e}</label><input id="em" type="email" required placeholder="${c.p}" autocomplete="username">
+  <label for="em">${c.e}</label><input id="em" type="text" required placeholder="${c.p}" autocomplete="username">
   <label for="pw">${c.w}</label><div class="pw"><input id="pw" type="password" required placeholder="••••••••••••" autocomplete="current-password"><button type="button" id="eye" aria-label="Show password">👁</button></div>
   <label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox"> Remember this device for 30 days</label>
   <button class="btn full" style="margin-top:16px">Sign in to ${cap(S.role)} Portal →</button>
@@ -159,10 +147,10 @@ function signin(){const c=L[S.role];$("gate").style.display="none";$("sign").sty
   $("f").onsubmit=async e=>{e.preventDefault();const er=$("err");er.style.display="none";try{const d=await api("/api/login",{method:"POST",body:{email:$("em").value,password:$("pw").value,role:S.role}});S.token=d.token;localStorage.setItem("t",d.token);await enter(d.user)}catch(x){er.textContent=x.message;er.style.display="block"}}}
 
 /* nav */
-const NAV=()=>[["timetable","📅","Timetable"],["messages","💬","Messages","New"],["schedule","➕","Schedule Class"],["admin","📨","Message Admins"],["people","👥",S.role==="student"||S.role==="parent"?"My Teachers":S.role==="teacher"?"My Students":"All Users"],["notifications","🔔","Notifications",notes.filter(n=>!n[2]).length||""],0,["profile","👤","My Profile"],["support","🛟","Contact Support"],["rules","📜","Rules & Regulations"]];
-function go(p){if(p==="schedule"){window.open(MEET,"_blank","noopener");return}
+const NAV=()=>window.NAV2();
+function go(p){
   S.page=p;const items=NAV(),u=notes.filter(n=>!n[2]).length;
-  $("nav").innerHTML=`<div class="logo"><span class="lg">🎓</span><div>Neuredo<small>EDU PORTAL</small></div></div>`+items.map(n=>n?`<button class="nav ${n[0]===p?"on":""}" data-p="${n[0]}"><span>${n[1]}</span>${n[2]}${n[3]?`<span class="bd ${n[3]==="New"?"w":""}">${n[3]}</span>`:""}</button>`:`<div class="sp"></div>`).join("")+`<button class="nav" id="out"><span>🚪</span>Log out</button>`;
+  $("nav").innerHTML=`<div class="logo"><span class="lg"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9a5f50"/><path d="M9 23V9l14 14V9" fill="none" stroke="#0f1f3d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Neuredo<small>EDU PORTAL</small></div></div>`+items.map(n=>n?`<button class="nav ${n[0]===p?"on":""}" data-p="${n[0]}"><span>${n[1]}</span>${n[2]}${n[3]?`<span class="bd ${n[3]==="New"?"w":""}">${n[3]}</span>`:""}</button>`:`<div class="sp"></div>`).join("")+`<button class="nav" id="out"><span>🚪</span>Log out</button>`;
   document.querySelectorAll(".nav[data-p]").forEach(b=>b.onclick=()=>go(b.dataset.p));$("out").onclick=()=>{localStorage.removeItem("t");S.token=null;S.kids=[];gate()};
   $("bc").textContent=u;$("bc").style.display=u?"":"none";
   $("crumb").textContent=p==="timetable"?"Academic Hub":items.find(n=>n&&n[0]===p)[2];
@@ -223,5 +211,4 @@ async function enter(u){S.user=u;S.role=u.role;$("gate").style.display="none";$(
 V.people=()=>`<div class="card list">${S.people.map(p=>`<div class="r"><div class="av">${esc(p.name.replace(/^(Dr\.|Prof\.) /,"")[0])}</div><div><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></div><button class="btn ghost" onclick="go('messages')">Message</button></div>`).join("")||'<p class="empty">Nobody here yet.</p>'}</div>`;
 V.profile=()=>`<div class="card" style="max-width:560px;text-align:center"><div class="av" style="width:90px;height:90px;font-size:34px;margin:0 auto 12px">${esc(S.user.name.replace(/^(Dr\.|Prof\.) /,"")[0])}</div><h2>${esc(S.user.name)}</h2><span class="pill">${S.role}</span><div class="list" style="text-align:left;margin-top:16px"><div class="r"><div><small>Email</small><b>${esc(S.user.email)}</b></div></div>${S.user.grade?`<div class="r"><div><small>Grade</small><b>${esc(S.user.grade)}</b></div></div>`:""}<div class="r"><div><small>Member since</small><b>${new Date(S.user.created_at.replace(" ","T")+"Z").toLocaleDateString("en",{month:"long",year:"numeric"})}</b></div></div></div></div>`;
 async function boot(){gate();const t=localStorage.getItem("t");if(t){S.token=t;try{await enter(await api("/api/me"))}catch{localStorage.removeItem("t");S.token=null;gate()}}}
-boot();
-</script></body></html>
+</script><script src="/app2.js"></script></body></html>

@@ -1,15 +1,16 @@
 # Neuredo Portal
-Real full-stack build: Node + Express + SQLite, JWT auth, bcrypt passwords, role-based API.
+Node + Express + SQLite, JWT auth, role-based API.
 
 ## Run
 ```
 npm install
-JWT_SECRET="a-long-random-string" npm start     # http://localhost:3000
+JWT_SECRET="a-long-random-string" SUPPORT_EMAIL="support@yourdomain.com" npm start   # http://localhost:3000
 ```
-First start creates `neuredo.db` with demo data. Password for all demo accounts: `neuredo123`
-- Student: student@neuredo.com   - Teacher: teacher@neuredo.com
-- Parent: parent@neuredo.com     - Admin: admin@neuredo.com
+First start creates `neuredo.db` with demo data (password for every demo account: `neuredo123`):
+student@neuredo.com, teacher@neuredo.com, parent@neuredo.com, admin@neuredo.com. Remove demo accounts before launch.
 
-## Structure
-- `server.js` – database, auth, API (`/api/login, /me, /classes, /people, /notifications, /admin-messages, /support, /stats, /children`)
-- `public/index.html` – the portal UI, talking to the API
+## Files
+- `server.js` – database, auth, base API
+- `extra.js` – directory, tickets, password change, invites
+- `features.js` – messaging, scheduling + availability/conflict checks, rescheduling, profile fields
+- `public/index.html`, `public/app2.js`, `public/app2.css` – the interface
