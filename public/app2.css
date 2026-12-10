@@ -71,3 +71,8 @@ input,textarea,select{min-height:42px;border-width:1px}.btn.ghost{border-width:1
 @media(max-width:1000px){.dash{grid-template-columns:1fr}.gr{grid-template-columns:1fr 1fr}.sg3{grid-template-columns:1fr}}
 .mini.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .mini{text-decoration:none;display:inline-block;color:var(--ink)}.mini.on{color:#fff}.cd.sel.hd:after{background:#fff}
+/* sidebar: no visible scrollbar, compact enough to fit */
+#nav,aside{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none}
+#nav::-webkit-scrollbar,aside::-webkit-scrollbar{display:none;width:0}
+#nav .nav{min-height:34px;padding-top:6px;padding-bottom:6px;margin-bottom:0}
+#nav .grp{padding:12px 14px 4px}
