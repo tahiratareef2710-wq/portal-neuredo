@@ -30,7 +30,7 @@ const tries=new Map();
 const limit=(req,res,next)=>{const k=req.ip,now=Date.now(),a=(tries.get(k)||[]).filter(t=>now-t<9e5);if(a.length>=10)return res.status(429).json({error:"Too many attempts. Try again in 15 minutes."});a.push(now);tries.set(k,a);next()};
 const auth=(req,res,next)=>{try{req.user=jwt.verify((req.headers.authorization||"").replace("Bearer ",""),SECRET);next()}catch{res.status(401).json({error:"Please sign in again."})}};
 const pub=u=>({id:u.id,name:u.name,email:u.email,role:u.role,grade:u.grade,phone:u.phone,tz:u.tz,handle:u.handle,created_at:u.created_at});
-require("./features.js")(app,db,auth);require("./extra.js")(app,db,auth);
+require("./features.js")(app,db,auth);require("./academics.js")(app,db,auth);require("./extra.js")(app,db,auth);
 
 app.post("/api/login",limit,(req,res)=>{
   const{email,password,role}=req.body||{},u=db.prepare("SELECT * FROM users WHERE email=? OR handle=?").get(String(email||"").toLowerCase().trim(),String(email||"").trim().toUpperCase());

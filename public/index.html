@@ -99,7 +99,7 @@ header .crumb{flex:1;font-size:14px;color:var(--mute)}header .crumb b{color:var(
 #app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
 aside{flex-direction:row;padding:8px;overflow-x:auto}aside .logo,.sp{display:none}.nav{width:auto;white-space:nowrap;flex:none}
 header{padding:8px 14px}#view{padding:16px}.crumb{display:none}header .pill{margin-left:auto}}
-</style><link rel="stylesheet" href="/app2.css"></head><body>
+</style><link rel="stylesheet" href="app2.css?v=3"></head><body>
 
 <section id="gate"></section>
 
@@ -211,4 +211,4 @@ async function enter(u){S.user=u;S.role=u.role;$("gate").style.display="none";$(
 V.people=()=>`<div class="card list">${S.people.map(p=>`<div class="r"><div class="av">${esc(p.name.replace(/^(Dr\.|Prof\.) /,"")[0])}</div><div><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></div><button class="btn ghost" onclick="go('messages')">Message</button></div>`).join("")||'<p class="empty">Nobody here yet.</p>'}</div>`;
 V.profile=()=>`<div class="card" style="max-width:560px;text-align:center"><div class="av" style="width:90px;height:90px;font-size:34px;margin:0 auto 12px">${esc(S.user.name.replace(/^(Dr\.|Prof\.) /,"")[0])}</div><h2>${esc(S.user.name)}</h2><span class="pill">${S.role}</span><div class="list" style="text-align:left;margin-top:16px"><div class="r"><div><small>Email</small><b>${esc(S.user.email)}</b></div></div>${S.user.grade?`<div class="r"><div><small>Grade</small><b>${esc(S.user.grade)}</b></div></div>`:""}<div class="r"><div><small>Member since</small><b>${new Date(S.user.created_at.replace(" ","T")+"Z").toLocaleDateString("en",{month:"long",year:"numeric"})}</b></div></div></div></div>`;
 async function boot(){gate();const t=localStorage.getItem("t");if(t){S.token=t;try{await enter(await api("/api/me"))}catch{localStorage.removeItem("t");S.token=null;gate()}}}
-</script><script src="/app2.js"></script></body></html>
+</script><script src="app2.js?v=3"></script><script src="app3.js?v=1"></script><script>setTimeout(function(){var g=document.getElementById("gate"),a=document.getElementById("app");if(!g.innerHTML.trim()&&getComputedStyle(a).display==="none"){g.style.display="flex";g.innerHTML="<div style=\"max-width:460px;margin:auto;padding:32px;font-family:sans-serif\"><h2>The portal could not start</h2><p>Start the server with <b>npm start</b>, then open <b>http://localhost:3000</b> in your browser. Opening index.html directly will not work.</p></div>"}},2500)</script></body></html>

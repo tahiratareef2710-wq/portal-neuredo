@@ -13,4 +13,5 @@ student@neuredo.com, teacher@neuredo.com, parent@neuredo.com, admin@neuredo.com.
 - `server.js` – database, auth, base API
 - `extra.js` – directory, tickets, password change, invites
 - `features.js` – messaging, scheduling + availability/conflict checks, rescheduling, profile fields
-- `public/index.html`, `public/app2.js`, `public/app2.css` – the interface
+- `academics.js` – assignments (create, submit, grade), attendance, progress reports
+- `public/index.html`, `public/app2.js`, `public/app3.js` (dashboard, assignments, attendance, progress), `public/app2.css` – the interface
